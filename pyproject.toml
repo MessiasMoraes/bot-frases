@@ -1,0 +1,21 @@
+[project]
+name = "bot-frases"
+version = "0.1.0"
+description = "Robô do Telegram do Frases de Messias (@frasesdemessiasbot)"
+requires-python = ">=3.12"
+# Mesmas dependências do requirements.txt — a Vercel instala a partir
+# deste arquivo quando ele existe, então as duas listas andam juntas.
+dependencies = [
+    "python-telegram-bot==21.6",
+    "requests==2.32.3",
+]
+
+# É um aplicativo, não uma biblioteca: nada para empacotar/instalar.
+[tool.uv]
+package = false
+
+# Ponto de entrada do preset Python da Vercel: o app ASGI em api/webhook.py.
+# Sem isto o deploy falha com PYTHON_ENTRYPOINT_NOT_FOUND, porque
+# api/webhook.py não está entre os nomes que a Vercel procura sozinha.
+[tool.vercel]
+entrypoint = "api.webhook:app"

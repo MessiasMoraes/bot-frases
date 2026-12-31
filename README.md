@@ -17,7 +17,10 @@ editores de imagem e vídeo do site abrindo dentro do Telegram (Mini App).
 ## Como roda (Vercel, webhook)
 
 A Vercel não mantém processo rodando 24h, então o bot roda como **webhook**:
-o Telegram chama `api/webhook.py` a cada mensagem nova.
+o Telegram chama `api/webhook.py` a cada mensagem nova. O
+`pyproject.toml` aponta o entrypoint do preset Python da Vercel para o
+app ASGI desse arquivo (`api.webhook:app`) e lista as dependências —
+sem ele o deploy falha com `PYTHON_ENTRYPOINT_NOT_FOUND`.
 
 1. Gere um token novo no **@BotFather** (`/revoke` no bot gera outro e
    cancela o antigo — importante porque o token antigo ficou exposto no
