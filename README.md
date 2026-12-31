@@ -30,11 +30,18 @@ sem ele o deploy falha com `PYTHON_ENTRYPOINT_NOT_FOUND`.
    código nem no GitHub).
 3. Opcional, recomendado: crie também `TELEGRAM_WEBHOOK_SECRET` com um
    texto secreto qualquer.
-4. Faça o deploy e aponte o Telegram para o webhook (troque os valores):
+4. Faça o deploy e aponte o Telegram para o webhook. Jeito fácil: abra
+   no navegador o endereço de autoconfiguração — o próprio app chama o
+   `setWebhook` usando o token já salvo na Vercel, sem montar URL com o
+   token:
 
    ```
-   https://api.telegram.org/bot<TOKEN_NOVO>/setWebhook?url=https://<projeto-na-vercel>/api/webhook&secret_token=<TELEGRAM_WEBHOOK_SECRET>
+   https://bot-frases-jbwf.vercel.app/api/configurar?chave=frases2027
    ```
+
+   Deve responder `{"ok": true, "result": true, "description": "Webhook
+   was set", ...}`. A chave pode ser trocada pela variável
+   `CONFIGURAR_CHAVE` na Vercel.
 
 5. Teste mandando `/start` para o @frasesdemessiasbot.
 
